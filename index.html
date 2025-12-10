@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Two-Bag Knapsack Game</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head><body>
+  <div id="background-container"></div>
+  <header>
+    <h1>Two-Bag Knapsack Game</h1>
+    <div id="game-info" class="hidden">
+      <!-- Player name display removed -->
+    </div>
+  </header>
+
+  <main>
+    <div id="pre-game-screen">
+      <div class="problem-statement">
+        <h2>Your Quest Awaits!</h2>
+        <p>You've discovered a trove of priceless artifacts- each items with its own value and weight! 💎🏆</p>
+        <p>You have two knapsack bags to carry them. Your goal is to <strong>maximize the total value</strong> without overloading either bag.</p>
+        <p class="knapsack-visual">🎒 &nbsp;...&nbsp; ⚖️ &nbsp;...&nbsp; 💰</p>
+        <p>Choose wisely, adventurer!</p>
+      </div>
+      <button id="startBtn" class="reset primary large">Begin Your Adventure</button>
+    </div>
+
+    <div id="game-content" class="hidden">
+      <p id="game-objective" class="hidden">
+        <strong>Your mission:</strong> Drag and drop items into the bags below to maximize your treasure haul, but don't exceed their weight limits!
+      </p>
+
+      <section class="toolbar">
+        <label class="toggle">
+          Bag 1 Capacity Ratio
+          <input type="number" id="cap1Input" min="0.1" max="1.0" step="0.01" value="0.33">
+        </label>
+        <label class="toggle">
+          Bag 2 Capacity Ratio
+          <input type="number" id="cap2Input" min="0.1" max="1.0" step="0.01" value="0.40">
+        </label>
+      </section>
+
+      <section class="canvas">
+        <div class="column items">
+          <h2>AVAILABLE ITEMS</h2>
+          <div id="items" class="items-list"></div>
+        </div>
+
+        <div class="column knapsack">
+          <h2><span class="knapsack-emoji">🎒</span></h2>
+          <div id="bag1Container" class="bag-container drop-zone"></div>
+          <div id="bag1-stats" class="bag-stats">
+            <div class="progress">
+              <div class="bar"><div id="progressFill1" class="fill"></div></div>
+              <div class="pct"><span id="progressPct1">0%</span></div>
+            </div>
+            <div class="totals">
+              <div>Bag 1 weight: <strong id="totalWeight1">0</strong> / <strong id="capacityLabel1">0</strong></div>
+              <div>Bag 1 value: <strong id="totalValue1">0</strong></div>
+              <div id="capacityStatus1" class="status ok">within capacity</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="column knapsack">
+          <h2><span class="knapsack-emoji">🛍️</span></h2>
+          <div id="bag2Container" class="bag-container drop-zone"></div>
+          <div id="bag2-stats" class="bag-stats">
+            <div class="progress">
+              <div class="bar"><div id="progressFill2" class="fill"></div></div>
+              <div class="pct"><span id="progressPct2">0%</span></div>
+            </div>
+            <div class="totals">
+              <div>Bag 2 weight: <strong id="totalWeight2">0</strong> / <strong id="capacityLabel2">0</strong></div>
+              <div>Bag 2 value: <strong id="totalValue2">0</strong></div>
+              <div id="capacityStatus2" class="status ok">within capacity</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside id="global-controls" class="panel">
+        <div class="stats-group">
+          <div class="totals">Total value: <strong id="totalValue">0</strong></div>
+        </div>
+        <div class="stats-group buttons-group">
+          <div class="buttons">
+            <button id="resetBtn" class="reset"><span class="icon">⟲</span> New Items</button>
+            <button id="submitBtn" class="reset primary" title="Submit your solution">Submit Solution</button>
+          </div>
+        </div>
+        <div class="stats-group">
+          <div id="timer-container" class="totals">Time: <strong id="timer">00:00.0</strong></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  
+  <div id="results-modal" class="hidden">
+    <div id="modal-overlay"></div>
+    <div id="modal-content">
+      <h2 id="modal-title">Solution Submitted!</h2>
+      <div id="modal-body">
+        <p><strong>Your Total Value:</strong> <span id="result-value"></span></p>
+        <p><strong>Optimal Value:</strong> <span id="result-optimal-value"></span></p>
+        <p><strong id="result-optimal-status"></strong></p>
+        <p><small>Time Taken: <span id="result-time"></span></small></p>
+      </div>
+      <div id="modal-footer">
+        <button id="showOptimalInModalBtn" class="reset">Show Optimal</button>
+        <button id="playAgainBtn" class="reset primary">Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <small>Knapsack Problem</small>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
